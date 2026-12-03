@@ -12,10 +12,10 @@
     <meta name="apple-mobile-web-app-title" content="FuelLog">
     <meta name="theme-color" content="#FFFFFF">
 
-    <!-- ไอคอนแอป & Web App Manifest (ไฟล์จริง สำหรับ PWABuilder) -->
-    <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
-    <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <!-- ไอคอนแอป & Web App Manifest -->
+    <link rel="icon" type="image/svg+xml" href="icon.svg">
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="manifest" href="manifest.json">
 
     <!-- Tailwind CSS -->
@@ -179,7 +179,7 @@
     </script>
 
     <script>
-        // ลงทะเบียน Service Worker (ไฟล์ sw.js จริง - จำเป็นสำหรับ PWABuilder / APK)
+        // ลงทะเบียน Service Worker (จำเป็นสำหรับ PWABuilder / APK)
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
                 navigator.serviceWorker.register('./sw.js').catch(err => console.warn('SW register failed:', err));
@@ -1020,7 +1020,6 @@
                 }
             });
 
-            // เฉลี่ยรวมทั้งหมด (กม./ลิตร)
             let allDist = 0, allLiters = 0;
             Object.values(monthlyMap).forEach(mm => { allDist += mm.totalDist; allLiters += mm.totalLitersForDist; });
             document.getElementById('overallAvgKmL').textContent = allLiters > 0 ? (allDist / allLiters).toFixed(1) : '0.0';
